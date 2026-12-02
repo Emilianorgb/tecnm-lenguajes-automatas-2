@@ -4,7 +4,7 @@
 
 **Repositorio:** https://github.com/Emilianorgb/tecnm-lenguajes-automatas-2
 
-**Tag actual:** `v0.1-hito1`
+**Tag actual:** `v0.2-hito2`
 
 ---
 
@@ -104,3 +104,46 @@ También se comprobaron los modos:
 - `--check`: realiza la revisión semántica básica.
 
 **Estado:** Hito 1 compilado y probado correctamente.
+
+
+---
+
+## Avance actual · Hito 2
+
+1. **Qué compila hoy (comando exacto):**
+   - `make clean all`
+   - `make test-hito1`
+   - `make test-hito2`
+
+   **Resultado:** La compilación terminó correctamente. Se superaron las 4 pruebas del Hito 1 y las 14 pruebas del Hito 2.
+
+2. **Qué se implementó:**
+   - Manejo de tabla de símbolos y ámbitos.
+   - Detección de variables no declaradas, redeclaradas y sin inicializar.
+   - Análisis de inicialización en estructuras `if` y `while`.
+   - Integración del intérprete mediante `--run`.
+   - Detección de división entre cero y desbordamientos numéricos.
+
+3. **Qué sigue:**
+   - Continuar con los requisitos de los siguientes hitos.
+   - Implementar la generación de código intermedio TAC.
+   - Trabajar en las optimizaciones y la generación de código ensamblador.
+
+4. **Commit:** `76627b4` — `feat: completar integracion del Hito 2 de Lenguajito`.
+
+**Tag de entrega:** `v0.2-hito2`
+
+## Evidencias del Hito 2
+
+Los resultados de compilación y pruebas se guardaron en:
+
+- `evidencias/hito1/compilacion.txt`
+- `evidencias/hito1/pruebas.txt`
+- `evidencias/hito2/compilacion.txt`
+- `evidencias/hito2/pruebas.txt`
+
+**Resultado de las pruebas:**
+
+```text
+Hito 1: 4/4 pruebas superadas
+Hito 2: 14/14 pruebas superadas

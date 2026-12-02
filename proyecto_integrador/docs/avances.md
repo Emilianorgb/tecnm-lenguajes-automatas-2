@@ -147,3 +147,46 @@ Los resultados de compilación y pruebas se guardaron en:
 ```text
 Hito 1: 4/4 pruebas superadas
 Hito 2: 14/14 pruebas superadas
+```
+
+---
+
+## Avance actual · Hito 3
+
+1. **Qué compila hoy (comando exacto):**
+   - `make clean all`
+   - `make test-hito1`
+   - `make test-hito2`
+   - `make test-hito3`
+
+   **Resultado:** La compilación terminó correctamente y se superaron las 33 pruebas de los tres hitos.
+
+2. **Qué se implementó:**
+   - Generación de código intermedio de tres direcciones mediante `--tac`.
+   - Generación de temporales y etiquetas.
+   - Plegado de constantes.
+   - Generación de estructuras `if`, `else` y `while`.
+   - Resolución de variables mediante ámbitos y manejo de sombreado.
+   - Comprobación de temporales únicos y ausencia de temporales sin uso en los programas revisados.
+
+3. **Resultados de pruebas:**
+   - Hito 1: 4/4.
+   - Hito 2: 14/14.
+   - Hito 3: 15/15.
+   - Validación adicional: sin temporales sin uso ni definiciones duplicadas en los programas revisados.
+
+4. **Qué sigue:**
+   - Revisar los requisitos restantes del Hito 3.
+   - Revisar si existen otras optimizaciones requeridas en la especificación.
+   - Continuar con la generación de código ensamblador x86-64.
+
+5. **Commit:** Pendiente.
+
+**Tag de entrega:** Pendiente de creación.
+
+**Evidencias:**
+- `evidencias/hito3/compilacion.txt`
+- `evidencias/hito3/pruebas.txt`
+- `docs/entrega_hito3.md`
+
+---

@@ -260,12 +260,12 @@ La carpeta `tests/` corresponde a las pruebas proporcionadas para el proyecto y 
 
 Para conocer más detalles del desarrollo se pueden consultar los siguientes archivos:
 
-- [Guía del proyecto](proyecto_integrador/documentos/guia-proyecto.md)
-- [Gramática de Lenguajito](proyecto_integrador/documentos/gramatica.md)
-- [Registro de avances](proyecto_integrador/documentos/avances.md)
-- [Entrega del Hito 1](proyecto_integrador/documentos/entrega_hito1.md)
-- [Entrega del Hito 2](proyecto_integrador/documentos/entrega_hito2.md)
-- [Entrega del Hito 3](proyecto_integrador/documentos/entrega_hito3.md)
+- [Guía del proyecto](https://github.com/Emilianorgb/tecnm-lenguajes-automatas-2/blob/main/proyecto_integrador/documentos/guia-proyecto.md)
+- [Gramática de Lenguajito](https://github.com/Emilianorgb/tecnm-lenguajes-automatas-2/blob/main/proyecto_integrador/documentos/gramatica.md)
+- [Registro de avances](https://github.com/Emilianorgb/tecnm-lenguajes-automatas-2/blob/main/proyecto_integrador/documentos/avances.md)
+- [Entrega del Hito 1](https://github.com/Emilianorgb/tecnm-lenguajes-automatas-2/blob/main/proyecto_integrador/documentos/entrega_hito1.md)
+- [Entrega del Hito 2](https://github.com/Emilianorgb/tecnm-lenguajes-automatas-2/blob/main/proyecto_integrador/documentos/entrega_hito2.md)
+- [Entrega del Hito 3](https://github.com/Emilianorgb/tecnm-lenguajes-automatas-2/blob/main/proyecto_integrador/documentos/entrega_hito3.md)
 
 También se incluyen las carpetas `documentos/` y `evidencias/`, donde se conserva material de apoyo y los registros de las pruebas realizadas.
 

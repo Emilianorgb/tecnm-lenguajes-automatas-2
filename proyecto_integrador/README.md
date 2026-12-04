@@ -260,12 +260,12 @@ La carpeta `tests/` corresponde a las pruebas proporcionadas para el proyecto y 
 
 Para conocer más detalles del desarrollo se pueden consultar los siguientes archivos:
 
-- [Guía del proyecto](docs/guia-proyecto.md)
-- [Gramática de Lenguajito](docs/gramatica.md)
-- [Registro de avances](docs/avances.md)
-- [Entrega del Hito 1](docs/entrega_hito1.md)
-- [Entrega del Hito 2](docs/entrega_hito2.md)
-- [Entrega del Hito 3](docs/entrega_hito3.md)
+- [Guía del proyecto](proyecto_integrador/documentos/guia-proyecto.md)
+- [Gramática de Lenguajito](proyecto_integrador/documentos/gramatica.md)
+- [Registro de avances](proyecto_integrador/documentos/avances.md)
+- [Entrega del Hito 1](proyecto_integrador/documentos/entrega_hito1.md)
+- [Entrega del Hito 2](proyecto_integrador/documentos/entrega_hito2.md)
+- [Entrega del Hito 3](proyecto_integrador/documentos/entrega_hito3.md)
 
 También se incluyen las carpetas `documentos/` y `evidencias/`, donde se conserva material de apoyo y los registros de las pruebas realizadas.
 

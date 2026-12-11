@@ -91,6 +91,9 @@ int semantica_analizar(
 /* Generador de codigo de tres direcciones. */
 int tac_generar(const AST* programa);
 
+/* Generador de ensamblador x86-64. */
+int codegen_generar(const AST* programa);
+
 /* Interprete del lenguaje. */
 int interprete_ejecutar(
     const AST* programa,

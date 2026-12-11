@@ -2,15 +2,15 @@
 **Materia:** Lenguajes y Autómatas II (SCD-1016)  
 **Tema:** Auditoría de Rendimiento y Memoria  
 **Docente Titular:** MCC. Iván Márquez Larios (`ijmarquezl`)  
-**Estudiante:** [Nombre Completo]  
-**Matrícula:** [No. de Control]  
+**Estudiante:** Emiliano Xooc Hau  
+**Matrícula:** 24531402  
 **Track:** C (el harness evalúa C; la versión en Rust es opcional y no se califica con este harness)  
 
 ---
 
 ## 1. Fase 1: El Artesano (Dificultad Manual)
 *Reto:* Inspección de tiempos y fugas de memoria  
-*Describe qué problema o restricción de memoria/sintaxis identificaste al codificar a mano:*
+Al realizar esta actividad, una de las principales dificultades fue calcular correctamente cuántos bloques de memoria se necesitan para almacenar varios objetos, considerando que el último bloque puede quedar parcialmente ocupado. También fue necesario llevar un control de las reservas y liberaciones de memoria para identificar cuántas quedan pendientes. Se deben validar las entradas para evitar resultados incorrectos, como intentar liberar memoria cuando no existe una reserva previa.
 > 
 
 ---
@@ -27,14 +27,100 @@
 
 ### 2.2 Prompt Estructurado
 ```text
-[Pega aquí el prompt formal que redactaste para la IA]
+Desarrolla una solución en lenguaje C99 para realizar una auditoría
+básica de memoria y calcular bloques de almacenamiento.
+
+Implementa las funciones:
+
+int bloques_arena(int objetos, int tamano, int bloque);
+int fugas_en_log(const char *log);
+
+La función bloques_arena debe calcular cuántos bloques se necesitan
+para almacenar los objetos, considerando que el último bloque puede
+quedar parcialmente ocupado.
+
+Debe validar que los parámetros sean correctos y evitar
+desbordamientos en los cálculos.
+
+La función fugas_en_log debe analizar una cadena con operaciones
+separadas por espacios:
+- m representa una reserva de memoria.
+- f representa una liberación de memoria.
+
+Debe devolver la cantidad de reservas que siguen pendientes.
+Si hay una liberación sin una reserva previa o un token inválido,
+debe devolver -1.
+
+Valida los punteros nulos y utiliza C99.
+Entrega código modular y explica la complejidad temporal y espacial.
 ```
 
 ---
 
 ## 3. Código Devuelto por el Modelo
 ```c
-// Código devuelto por el LLM
+#include "api_sesion39.h"
+#include <limits.h>
+#include <string.h>
+
+int bloques_arena(int objetos, int tamano, int bloque) {
+    if (objetos < 0 || tamano <= 0 || bloque <= 0) {
+        return -1;
+    }
+
+    if (objetos == 0) {
+        return 0;
+    }
+
+    long long total = (long long)objetos * tamano;
+    long long resultado = total / bloque;
+
+    if (total % bloque != 0) {
+        resultado++;
+    }
+
+    if (resultado > INT_MAX) {
+        return -1;
+    }
+
+    return (int)resultado;
+}
+
+int fugas_en_log(const char *log) {
+    if (log == NULL) {
+        return -1;
+    }
+
+    int pendientes = 0;
+    const char *p = log;
+
+    while (*p != '\0') {
+        while (*p == ' ') {
+            p++;
+        }
+
+        if (*p == '\0') {
+            break;
+        }
+
+        if (*p == 'm' && (p[1] == ' ' || p[1] == '\0')) {
+            pendientes++;
+        } else if (*p == 'f' && (p[1] == ' ' || p[1] == '\0')) {
+            if (pendientes == 0) {
+                return -1;
+            }
+            pendientes--;
+        } else {
+            return -1;
+        }
+
+        while (*p != '\0' && *p != ' ') {
+            p++;
+        }
+    }
+
+    return pendientes;
+}
 ```
 
 ---
@@ -44,8 +130,18 @@
 
 ### Salida del harness
 ```text
-Pega aquí la salida de la celda del harness. Debe terminar con:
-RESULTADO: n/n pruebas superadas
+
+=== AUDITORIA SESION 39 - Inspeccion de tiempos y fugas de memoria ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] bloques_arena(1000, 32, 4096)      esperado: 8            obtenido: 8            OK
+[ 2] bloques_arena(10, 32, 1024)        esperado: 1            obtenido: 1            OK
+[ 3] bloques_arena(0, 32, 4096)         esperado: 0            obtenido: 0            OK
+[ 4] fugas_en_log("m f")                esperado: 0            obtenido: 0            OK
+[ 5] fugas_en_log("m m f")              esperado: 1            obtenido: 1            OK
+[ 6] fugas_en_log("f")                  esperado: -1           obtenido: -1           OK
+
+RESULTADO: 6/6 pruebas superadas
+
 ```
 
 * [ ] Caso base y límites superados sin *Crash*.
@@ -53,8 +149,8 @@ RESULTADO: n/n pruebas superadas
 * [ ] La complejidad teórica coincide con la implementada.
 
 ### Reporte Crítico
-*¿Qué caso borde o problema omitió la IA y cómo lo solucionaste?*
+La IA resolvió correctamente los casos evaluados y no necesita utilizar memoria dinámica para realizar estas operaciones. Sin embargo, una situación que se podría mejorar es el tratamiento de separadores diferentes al espacio, como tabulaciones. La implementación reconoce los espacios, pero no considera otros caracteres como separadores. Para mejorarla, se podría utilizar una función que identifique todos los espacios en blanco. También sería conveniente agregar pruebas con cadenas vacías, tokens inválidos y registros más largos.
 > 
 
 ---
-**Firma digital:** [Usuario de GitHub]
+**Firma digital:** Emiliano Xooc Hau
